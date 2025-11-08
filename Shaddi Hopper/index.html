@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShaadiPath — Day 2 UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1 class="title">ShaadiPath 🎊</h1>
+      <p class="tagline">Plan which shaadi to hit first (Delhi edition)!</p>
+    </header>
+
+    <section class="app">
+      <aside class="panel">
+        <!-- 🏠 Home card -->
+        <div class="card-box">
+          <h2 class="card-title">Step 1 — Enter Your Home Location</h2>
+          <form id="homeForm" class="form" onsubmit="return false;">
+            <label>
+              <span>Home Latitude</span>
+              <input id="homeLat" type="number" step="any" placeholder="28.6139" value="28.6139" required />
+              <div id="homeLatError" class="error-msg"></div>
+            </label>
+            <label>
+              <span>Home Longitude</span>
+              <input id="homeLng" type="number" step="any" placeholder="77.2090" value="77.2090" required />
+              <div id="homeLngError" class="error-msg"></div>
+            </label>
+          </form>
+        </div>
+
+        <!-- 🎉 Wedding card -->
+        <div class="card-box">
+          <h2 class="card-title">Step 2 — Add Wedding Venues</h2>
+          <form id="weddingForm" class="form" onsubmit="return false;">
+            <label>
+              <span>Wedding Name</span>
+              <input id="name" type="text" placeholder="e.g. Rohan Ki Shaadi" required />
+              <div id="nameError" class="error-msg"></div>
+            </label>
+            <label>
+              <span>Latitude</span>
+              <input id="lat" type="number" step="any" placeholder="28.6500" required />
+              <div id="latError" class="error-msg"></div>
+            </label>
+            <label>
+              <span>Longitude</span>
+              <input id="lng" type="number" step="any" placeholder="77.2300" required />
+              <div id="lngError" class="error-msg"></div>
+            </label>
+            <label>
+              <span>Priority (1–5)</span>
+              <input id="priority" type="range" min="1" max="5" value="3" />
+              <div class="prio-value"><span id="prioDisplay">3</span>/5</div>
+              <div id="priorityError" class="error-msg"></div>
+            </label>
+
+            <div class="buttons">
+              <button id="addBtn" type="submit" class="btn primary">Add Wedding</button>
+              <button id="optBtn" type="button" class="btn">Optimize My Route</button>
+            </div>
+            <p class="hint">Limit: <strong id="limitDisplay">5</strong> weddings.</p>
+          </form>
+        </div>
+      </aside>
+
+      <!-- 📜 Right-side results -->
+      <section class="list-area">
+        <h2>Added Weddings & Optimized Route</h2>
+        <div id="list" class="list"></div>
+        <div class="bottom-actions">
+          <button id="clearBtn" class="btn danger">Clear All</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  
+   <section class="map-area">
+  <h2>Route Visualization</h2>
+  <canvas id="routeMap" width="500" height="400"></canvas>
+  <p class="small muted">This is a simplified top-view layout (not an actual map).</p>
+</section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
